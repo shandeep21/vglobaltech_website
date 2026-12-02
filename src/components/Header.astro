@@ -1,0 +1,121 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <Logo />
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} class:list={{ active: isActive(item.href) }} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href="/contact" class="btn btn--primary site-nav__cta">
+        Contact Us <Icon name="arrow" />
+      </a>
+    </nav>
+
+    <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>
+      <span class="sr-only">Toggle menu</span>
+      <Icon name="menu" class="menu-toggle__open" />
+      <Icon name="close" class="menu-toggle__close" />
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  toggle.addEventListener('click', () => {
+    const open = header.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    transition: background .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.is-scrolled,
+  .site-header.is-open {
+    background: rgba(6, 9, 20, .82);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom-color: rgba(255, 255, 255, .08);
+  }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+
+  .site-nav { display: flex; align-items: center; gap: 28px; }
+  .site-nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
+  .site-nav ul a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: .94rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .78);
+    transition: color .2s ease, background .2s ease;
+  }
+  .site-nav ul a:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+  .site-nav ul a.active { color: #fff; background: rgba(255, 255, 255, .09); }
+  .site-nav__cta { padding: 11px 20px; }
+
+  .menu-toggle {
+    display: none;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .04);
+    color: #fff;
+    place-items: center;
+    cursor: pointer;
+  }
+  .menu-toggle :global(svg) { width: 22px; height: 22px; }
+  .menu-toggle :global(.menu-toggle__close) { display: none; }
+  .is-open .menu-toggle :global(.menu-toggle__open) { display: none; }
+  .is-open .menu-toggle :global(.menu-toggle__close) { display: block; }
+
+  @media (max-width: 1080px) {
+    .menu-toggle { display: grid; }
+    .site-nav {
+      position: fixed;
+      top: var(--header-h); left: 0; right: 0; bottom: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 24px;
+      padding: 24px;
+      background: rgba(6, 9, 20, .97);
+      transform: translateY(-8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, transform .25s ease, visibility .25s;
+    }
+    .is-open .site-nav { opacity: 1; visibility: visible; transform: none; }
+    .site-nav ul { flex-direction: column; gap: 2px; }
+    .site-nav ul a { font-size: 1.2rem; padding: 14px 16px; border-radius: 12px; }
+    .site-nav__cta { justify-content: center; padding: 15px 20px; }
+  }
+</style>

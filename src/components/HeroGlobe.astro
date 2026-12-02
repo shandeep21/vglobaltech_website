@@ -1,0 +1,155 @@
+---
+// Decorative globe "dial" for the homepage hero: a gridded sphere with a rotating
+// tick ring and signal arcs linking our three regions (Ireland, UAE, India).
+
+const C = 260; // centre of the 520x520 viewBox
+
+// Outer tick ring: 72 ticks, every 6th one longer.
+const ticks = Array.from({ length: 72 }, (_, i) => {
+  const a = (i * 5 * Math.PI) / 180;
+  const long = i % 6 === 0;
+  const r1 = 246;
+  const r2 = long ? 232 : 239;
+  return {
+    x1: (C + r1 * Math.sin(a)).toFixed(1),
+    y1: (C - r1 * Math.cos(a)).toFixed(1),
+    x2: (C + r2 * Math.sin(a)).toFixed(1),
+    y2: (C - r2 * Math.cos(a)).toFixed(1),
+    long,
+  };
+});
+
+const pins = [
+  { x: 168, y: 168, label: 'Ireland', lx: 112, ly: 150 },
+  { x: 300, y: 238, label: 'UAE', lx: 252, ly: 224 },
+  { x: 360, y: 270, label: 'India', lx: 374, ly: 292 },
+];
+---
+<div class="globe">
+  <svg viewBox="0 0 520 520" role="presentation">
+    <defs>
+      <radialGradient id="globe-fill" cx="36%" cy="30%" r="78%">
+        <stop offset="0" stop-color="#2a3170" />
+        <stop offset=".55" stop-color="#141a3d" />
+        <stop offset="1" stop-color="#0a0f1f" />
+      </radialGradient>
+      <linearGradient id="globe-arc" x1="0" x2="1">
+        <stop offset="0" stop-color="#7c6cff" stop-opacity=".25" />
+        <stop offset=".5" stop-color="#7c6cff" />
+        <stop offset="1" stop-color="#2dd4bf" />
+      </linearGradient>
+      <linearGradient id="globe-needle" gradientUnits="userSpaceOnUse" x1="260" y1="260" x2="260" y2="30">
+        <stop offset="0" stop-color="#2dd4bf" stop-opacity=".1" />
+        <stop offset="1" stop-color="#2dd4bf" />
+      </linearGradient>
+    </defs>
+
+    <!-- floor shadow -->
+    <ellipse cx="270" cy="500" rx="170" ry="12" fill="#000" opacity=".35" />
+
+    <!-- rotating tick ring -->
+    <g class="globe__spin">
+      <circle cx={C} cy={C} r="246" fill="none" stroke="rgba(255,255,255,.12)" />
+      {ticks.map((t) => (
+        <line
+          x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2}
+          stroke={t.long ? '#2dd4bf' : 'rgba(255,255,255,.22)'}
+          stroke-width={t.long ? 1.6 : 1}
+          stroke-linecap="round"
+        />
+      ))}
+    </g>
+    <circle cx={C} cy={C} r="214" fill="none" stroke="rgba(255,255,255,.14)" stroke-dasharray="2 6" />
+
+    <!-- sphere -->
+    <circle cx={C} cy={C} r="180" fill="url(#globe-fill)" stroke="rgba(124,108,255,.45)" />
+    <g fill="none" stroke="rgba(168,176,200,.22)" stroke-width="1">
+      <ellipse cx={C} cy={C} rx="180" ry="60" />
+      <ellipse cx={C} cy={C} rx="180" ry="120" />
+      <ellipse class="globe__meridian" cx={C} cy={C} rx="60" ry="180" />
+      <ellipse class="globe__meridian globe__meridian--2" cx={C} cy={C} rx="120" ry="180" />
+      <line x1="80" y1={C} x2="440" y2={C} />
+      <line x1={C} y1="80" x2={C} y2="440" />
+    </g>
+    <!-- night-side shading -->
+    <path d="M260 80a180 180 0 0 1 0 360" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="40" />
+
+    <!-- signal arcs -->
+    <path class="globe__sig" d="M168 168 Q250 150 300 238" fill="none" stroke="url(#globe-arc)" stroke-width="2.5" stroke-linecap="round" />
+    <path class="globe__sig globe__sig--2" d="M300 238 Q340 250 360 270" fill="none" stroke="url(#globe-arc)" stroke-width="2.5" stroke-linecap="round" />
+    <path class="globe__sig globe__sig--3" d="M168 168 Q250 110 360 270" fill="none" stroke="#2dd4bf" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- pins -->
+    {pins.map((p, i) => (
+      <g>
+        <circle class="globe__ping" style={`animation-delay:${i * 0.7}s`} cx={p.x} cy={p.y} r="6" fill="none" stroke="#2dd4bf" stroke-width="1.5" />
+        <circle cx={p.x} cy={p.y} r="5" fill="#2dd4bf" />
+        <circle cx={p.x} cy={p.y} r="2" fill="#0a0f1f" />
+        <text x={p.lx} y={p.ly} font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#e6e9f5">{p.label}</text>
+      </g>
+    ))}
+
+    <!-- needle + hub -->
+    <line x1={C} y1={C} x2={C} y2="30" stroke="url(#globe-needle)" stroke-width="2" transform={`rotate(38 ${C} ${C})`} />
+    <circle cx={C} cy={C} r="7" fill="#fff" />
+    <circle cx={C} cy={C} r="3" fill="#7c6cff" />
+  </svg>
+
+  <div class="globe__read globe__read--1"><b>3 countries</b>Ireland · India · UAE</div>
+  <div class="globe__read globe__read--2"><b>3 in-house</b>AI models</div>
+</div>
+
+<style>
+  .globe { position: relative; width: min(500px, 100%); aspect-ratio: 1; }
+  .globe svg { width: 100%; height: 100%; overflow: visible; }
+
+  .globe__spin { transform-origin: 260px 260px; animation: globe-spin 60s linear infinite; }
+  @keyframes globe-spin { to { transform: rotate(360deg); } }
+
+  /* meridians "breathe" to suggest the sphere turning */
+  .globe__meridian { transform-origin: 260px 260px; animation: globe-turn 9s ease-in-out infinite; }
+  .globe__meridian--2 { animation-delay: -4.5s; }
+  @keyframes globe-turn { 50% { transform: scaleX(.35); } }
+
+  .globe__sig { stroke-dasharray: 320; stroke-dashoffset: 0; animation: globe-draw 4.5s ease-in-out infinite; }
+  .globe__sig--2 { animation-delay: .9s; }
+  .globe__sig--3 { animation-delay: 1.8s; }
+  @keyframes globe-draw {
+    0% { stroke-dashoffset: 320; }
+    45%, 70% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -320; }
+  }
+
+  .globe__ping { transform-box: fill-box; transform-origin: center; animation: globe-ping 2.4s ease-out infinite; }
+  @keyframes globe-ping {
+    0% { transform: scale(1); opacity: .9; }
+    100% { transform: scale(3.2); opacity: 0; }
+  }
+
+  .globe__read {
+    position: absolute;
+    display: flex; flex-direction: column;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: .8rem;
+    color: var(--muted-on-dark);
+    background: rgba(17, 24, 50, .8);
+    border: 1px solid rgba(255, 255, 255, .12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .7);
+    animation: globe-float 6s ease-in-out infinite;
+    white-space: nowrap;
+  }
+  .globe__read b { font-family: var(--font-display); font-size: 1.05rem; color: #fff; font-weight: 600; }
+  .globe__read--1 { top: 6%; right: -2%; }
+  .globe__read--2 { bottom: 10%; left: -4%; animation-delay: -3s; }
+  @keyframes globe-float { 50% { transform: translateY(-8px); } }
+
+  @media (max-width: 640px) {
+    .globe__read { font-size: .72rem; padding: 9px 12px; }
+    .globe__read b { font-size: .92rem; }
+    .globe__read--1 { right: 0; }
+    .globe__read--2 { left: 0; }
+  }
+</style>

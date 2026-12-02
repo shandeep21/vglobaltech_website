@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+  button?: string;
+}
+const {
+  title = "Let's Build Something Extraordinary.",
+  text = "Have an idea, a business challenge or a product you want to bring to life? Let's explore how technology can move your business forward.",
+  button = 'Talk to Our Team',
+} = Astro.props;
+---
+<section class="cta-wrap">
+  <div class="container">
+    <div class="cta backdrop on-dark reveal">
+      <div class="glow glow--violet" style="width:420px;height:420px;bottom:-240px;left:-80px"></div>
+      <div class="glow glow--teal" style="width:380px;height:380px;top:-200px;right:-60px;opacity:.4"></div>
+      <div class="cta__text">
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <a href="/contact" class="btn btn--primary">{button} <Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-wrap { padding: 0 0 clamp(72px, 10vw, 120px); }
+  .cta {
+    border-radius: var(--radius-lg);
+    padding: clamp(40px, 6vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .cta__text { max-width: 640px; }
+  .cta h2 { margin-bottom: 14px; }
+  .cta p { color: var(--muted-on-dark); font-size: 1.08rem; margin: 0; }
+</style>

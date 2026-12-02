@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { cases } from '../data/work';
+---
+<Base
+  title="Our Work"
+  description="Client projects across retail, healthcare, public-sector data intelligence and AI voice automation."
+>
+  <PageHero
+    eyebrow="Our Work"
+    title="Real Challenges. <span class='grad-text'>Engineered Solutions.</span>"
+    lead="We partner with organizations across retail, healthcare and technology to solve complex business problems through modern engineering."
+  >
+    <div class="jump reveal" data-delay="3">
+      {cases.map((c) => <a href={`#${c.slug}`} class="tag">{c.client}</a>)}
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container cases">
+      {cases.map((c, i) => (
+        <article id={c.slug} class="case reveal">
+          <div class="case__side on-dark">
+            <div class="case__glow"></div>
+            <span class="case__idx">{String(i + 1).padStart(2, '0')}</span>
+            <div class="icon-tile"><Icon name={c.icon} /></div>
+            <p class="case__client">{c.client}</p>
+            <h2>{c.name}</h2>
+            <dl class="case__meta">
+              <div><dt>Industry</dt><dd>{c.industry}</dd></div>
+              <div><dt>{c.slug === 'retail-pos' ? 'Markets' : 'Location'}</dt><dd>{c.location}</dd></div>
+            </dl>
+            {c.metric && (
+              <div class="case__metric">
+                <strong>{c.metric.value}</strong>
+                <span>{c.metric.label}</span>
+              </div>
+            )}
+            {c.link && (
+              <a href={c.link.href} target="_blank" rel="noopener noreferrer" class="link-arrow">
+                {c.link.label} <Icon name="arrow-up-right" />
+              </a>
+            )}
+          </div>
+
+          <div class="case__main">
+            <h3 class="case__headline">{c.headline}</h3>
+            {c.summary.map((p) => <p class="case__summary">{p}</p>)}
+
+            {c.featuredCustomer && (
+              <div class="case__featured">
+                <span>Featured Customer</span>
+                <strong>{c.featuredCustomer}</strong>
+              </div>
+            )}
+
+            <h4 class="case__label">Project Highlights</h4>
+            <div class:list={['case__groups', { 'case__groups--multi': c.highlights.length > 1 }]}>
+              {c.highlights.map((g) => (
+                <div>
+                  {g.title && <h5>{g.title}</h5>}
+                  <ul class:list={['check-list', { 'check-list--cols': c.highlights.length === 1 }]}>
+                    {g.items.map((it) => <li>{it}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            {c.deployments && (
+              <>
+                <h4 class="case__label">Regional Deployments</h4>
+                <p class="case__deploy-lead">Retail businesses across:</p>
+                <div class="case__deploy">
+                  {c.deployments.map((d) => <span class="tag"><Icon name="pin" />{d}</span>)}
+                </div>
+              </>
+            )}
+
+            <div class="case__impact">
+              <h4>{c.impactLabel}</h4>
+              <p>{c.impact}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand title="Your project could be next." />
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .jump .tag { transition: border-color .2s, color .2s; }
+  .jump .tag:hover { border-color: var(--teal); color: #fff; }
+
+  .cases { display: grid; gap: 40px; }
+  .case {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .case__side {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--ink-900);
+    color: #fff;
+    padding: 40px;
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+  .case__glow {
+    position: absolute; width: 300px; height: 300px; left: -100px; bottom: -150px;
+    background: var(--violet); filter: blur(90px); opacity: .45; border-radius: 50%; z-index: -1;
+  }
+  .case__idx {
+    position: absolute; top: 28px; right: 32px;
+    font-family: var(--font-display); font-weight: 700; font-size: 3.2rem; line-height: 1;
+    color: rgba(255, 255, 255, .06);
+  }
+  .case__client {
+    font-family: var(--font-display); font-weight: 600;
+    color: var(--teal); letter-spacing: .04em; margin-bottom: 6px;
+  }
+  .case__side h2 { font-size: 1.7rem; }
+  .case__meta { margin: 12px 0 28px; display: grid; gap: 14px; width: 100%; }
+  .case__meta div { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .1); }
+  .case__meta dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted-on-dark); }
+  .case__meta dd { margin: 4px 0 0; }
+  .case__metric {
+    margin-bottom: 28px;
+    padding: 18px 20px; border-radius: var(--radius);
+    background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1);
+    width: 100%;
+  }
+  .case__metric strong {
+    display: block;
+    font-family: var(--font-display); font-size: 2.6rem; line-height: 1;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 6px;
+  }
+  .case__metric span { color: var(--muted-on-dark); font-size: .9rem; }
+  .case__side .link-arrow { margin-top: auto; }
+
+  .case__main { padding: 44px; }
+  .case__headline { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
+  .case__summary { color: var(--muted); font-size: 1.05rem; }
+  .case__label {
+    font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--violet-strong); margin: 32px 0 18px;
+  }
+  .case__groups--multi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 32px; }
+  .case__groups h5 { font-family: var(--font-display); font-size: .98rem; margin: 0 0 12px; }
+  .case__groups .check-list { font-size: .94rem; }
+
+  .case__featured {
+    display: flex; flex-direction: column; gap: 4px;
+    margin-top: 20px; padding: 18px 22px;
+    border-left: 3px solid var(--violet);
+    background: var(--mist); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  .case__featured span { font-size: .76rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  .case__deploy-lead { color: var(--muted); margin-bottom: 12px; }
+  .case__deploy { display: flex; flex-wrap: wrap; gap: 10px; }
+  .case__deploy .tag { gap: 6px; }
+  .case__deploy :global(svg) { width: 14px; height: 14px; color: var(--violet-strong); }
+
+  .case__impact {
+    margin-top: 32px; padding: 24px 28px;
+    border-radius: var(--radius);
+    background: linear-gradient(120deg, rgba(124, 108, 255, .08), rgba(45, 212, 191, .08));
+    border: 1px solid rgba(124, 108, 255, .18);
+  }
+  .case__impact h4 { font-size: 1rem; margin-bottom: 8px; }
+  .case__impact p { margin: 0; }
+
+  @media (max-width: 1000px) {
+    .case { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .case__side, .case__main { padding: 28px 22px; }
+    .case__groups--multi { grid-template-columns: 1fr; }
+  }
+</style>

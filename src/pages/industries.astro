@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { industries, techStack } from '../data/site';
+---
+<Base
+  title="Industries"
+  description="Technology for healthcare, retail, fintech, enterprise, startups and the public sector — powered by a modern technology stack."
+>
+  <PageHero
+    eyebrow="Industries We Serve"
+    title="Technology for <span class='grad-text'>Every Industry.</span>"
+    lead="We combine industry understanding with modern engineering to build solutions tailored to the way businesses operate."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="inds">
+        {industries.map((ind, i) => (
+          <div class="ind reveal" data-delay={String(i % 3)}>
+            <span class="ind__num">{String(i + 1).padStart(2, '0')}</span>
+            <div class="icon-tile"><Icon name={ind.icon} /></div>
+            <h3>{ind.title}</h3>
+            <p>{ind.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="technology">
+    <div class="container">
+      <div class="heading reveal">
+        <span class="eyebrow">Technology Stack</span>
+        <h2>Powered by Modern Technologies.</h2>
+        <p>We leverage proven technologies and emerging tools to build reliable, scalable and future-ready solutions.</p>
+      </div>
+      <div class="stack">
+        {techStack.map((g, i) => (
+          <div class="stack__group reveal" data-delay={String(i % 3)}>
+            <h3>{g.title}</h3>
+            <div class="stack__items">
+              {g.items.map((t) => <span class="tag">{t}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .inds {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  }
+  .ind {
+    position: relative;
+    padding: 44px 36px;
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    transition: background .3s ease;
+  }
+  .ind:hover { background: var(--mist); }
+  .ind__num {
+    position: absolute; top: 28px; right: 32px;
+    font-family: var(--font-display); font-size: .85rem; color: #aab2c5;
+  }
+  .ind p { color: var(--muted); margin: 0; }
+
+  .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .stack__group {
+    padding: 30px;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid rgba(255, 255, 255, .08);
+  }
+  .stack__group h3 { font-size: 1.05rem; margin-bottom: 18px; }
+  .stack__items { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 980px) {
+    .inds, .stack { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .inds, .stack { grid-template-columns: 1fr; }
+    .ind { padding: 32px 24px; }
+  }
+</style>

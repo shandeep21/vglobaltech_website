@@ -1,0 +1,34 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site';
+---
+<LegalPage title="Privacy Policy" updated="December 2026">
+  <p class="legal__note">
+    Template text — please have this policy reviewed against your actual data practices and the laws that apply to you
+    (e.g. GDPR in Ireland, India's DPDP Act, UAE PDPL) before publishing.
+  </p>
+
+  <p>{site.name} ("we", "us") respects your privacy. This policy explains what personal information we collect through this website and how we use it.</p>
+
+  <h2>Information we collect</h2>
+  <p>When you contact us, we collect the details you provide, such as your name, email address, company and the content of your message. We may also collect basic technical information (such as browser type and pages visited) needed to operate and secure the website.</p>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To respond to your enquiries and discuss potential engagements.</li>
+    <li>To operate, maintain and improve this website.</li>
+    <li>To meet legal and regulatory obligations.</li>
+  </ul>
+
+  <h2>Sharing</h2>
+  <p>We do not sell your personal information. We share it only with service providers who help us operate our business (for example email or hosting providers), under appropriate confidentiality obligations, or where required by law.</p>
+
+  <h2>Retention</h2>
+  <p>We keep personal information only as long as needed for the purposes above or as required by law.</p>
+
+  <h2>Your rights</h2>
+  <p>Depending on where you live, you may have the right to access, correct, delete or restrict the use of your personal information. To make a request, contact us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</LegalPage>

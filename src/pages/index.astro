@@ -1,0 +1,470 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ChatMock from '../components/ChatMock.astro';
+import HeroGlobe from '../components/HeroGlobe.astro';
+import { stats, whyUs, process } from '../data/site';
+import { services } from '../data/services';
+import { engagements } from '../data/work';
+
+const capabilities = services.filter((s) => s.featured);
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero backdrop on-dark">
+    <div class="glow glow--violet" style="width:640px;height:640px;top:-280px;left:-200px"></div>
+    <div class="glow glow--teal" style="width:520px;height:520px;bottom:-260px;right:-140px;opacity:.35"></div>
+
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="hero__badge reveal">
+          <span class="hero__pulse"></span>
+          AI · Digital Engineering · Enterprise Technology
+        </span>
+        <h1 class="reveal" data-delay="1">
+          Engineering What's Next. <span class="grad-text">Transforming How Business Works.</span>
+        </h1>
+        <p class="hero__lead reveal" data-delay="2">
+          We build intelligent digital products, enterprise-grade software and AI-powered solutions that help
+          businesses innovate, automate and scale.
+        </p>
+        <p class="hero__sub reveal" data-delay="2">
+          From custom software engineering and digital transformation to artificial intelligence, cloud computing and
+          enterprise automation, we turn complex challenges into scalable technology solutions.
+        </p>
+        <div class="hero__actions reveal" data-delay="3">
+          <a href="/services" class="btn btn--primary">Explore Our Services <Icon name="arrow" /></a>
+          <a href="/contact" class="btn btn--ghost">Let's Build Together</a>
+        </div>
+        <p class="hero__motto reveal" data-delay="3">
+          You Dream It. <span>We Build It.</span>
+        </p>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <HeroGlobe />
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="impact">
+    <div class="container">
+      <div class="impact__panel reveal">
+        <div class="impact__intro">
+          <span class="eyebrow">Our Impact</span>
+          <p>Building technology that makes a difference.</p>
+        </div>
+        <dl class="impact__grid">
+          {stats.map((s) => (
+            <div class="impact__item">
+              <dt class="sr-only">{s.label}</dt>
+              <dd>
+                <span class="impact__num">
+                  {s.plain
+                    ? <span>{s.value}</span>
+                    : <span data-count={s.value}>{s.value}</span>}{s.suffix}
+                </span>
+                <span class="impact__label">{s.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE ARE -->
+  <section class="section who">
+    <div class="container who__grid">
+      <div class="reveal">
+        <span class="eyebrow">Who We Are</span>
+        <h2>Technology That Moves Businesses Forward.</h2>
+        <p class="who__lead">
+          V Global Tech Solutions is a technology engineering and consulting company helping businesses navigate
+          digital transformation through modern software engineering, artificial intelligence and cloud technologies.
+        </p>
+        <p>
+          We partner with startups, growing businesses and enterprises to design, build and deploy technology that
+          solves real-world business challenges.
+        </p>
+        <p>
+          Whether it's developing an AI-powered SaaS platform, modernizing enterprise infrastructure, automating
+          business workflows or engineering complex digital ecosystems, we bring ideas to life through technology.
+        </p>
+        <a href="/about" class="link-arrow">More about us <Icon name="arrow" /></a>
+      </div>
+
+      <div class="who__cards">
+        {[
+          { icon: 'rocket', title: 'Startups', text: 'MVPs, SaaS products and AI-powered ideas, taken from concept to launch.' },
+          { icon: 'chart', title: 'Growing Businesses', text: 'Automation, data and cloud foundations that scale with your growth.' },
+          { icon: 'building', title: 'Enterprises', text: 'Complex platforms, integrations and modernization of critical systems.' },
+        ].map((c, i) => (
+          <div class="who__card reveal" data-delay={String(i + 1)}>
+            <div class="icon-tile"><Icon name={c.icon} /></div>
+            <div>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="section section--mist">
+    <div class="container">
+      <div class="heading heading--row">
+        <div class="reveal">
+          <span class="eyebrow">Our Core Capabilities</span>
+          <h2>Technology Expertise. Business Impact.</h2>
+        </div>
+        <a href="/services" class="btn btn--outline reveal">Explore All Services <Icon name="arrow" /></a>
+      </div>
+
+      <div class="caps">
+        {capabilities.map((s, i) => (
+          <a href={`/services#${s.slug}`} class:list={['card', 'cap', 'reveal', { 'cap--wide': i === 0 }]} data-delay={String(i % 4)}>
+            <div class="icon-tile"><Icon name={s.icon} /></div>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+            <span class="cap__more">Learn more <Icon name="arrow-up-right" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="section section--dark clients">
+    <div class="container">
+      <div class="heading reveal">
+        <span class="eyebrow">Our Clients & Project Experience</span>
+        <h2>Engineering Solutions for Businesses Across Industries.</h2>
+        <p>We collaborate with businesses and enterprise teams to build technology that delivers measurable outcomes.</p>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        {[...engagements, ...engagements, ...engagements, ...engagements].map((e) => (
+          <span class="marquee__item">{e.client}<i></i></span>
+        ))}
+      </div>
+    </div>
+
+    <div class="container">
+      <ul class="engagements">
+        {engagements.map((e, i) => (
+          <li class="reveal" data-delay={String(i % 3)}>
+            <a href={`/work#${e.slug}`}>
+              <span class="engagements__idx">{String(i + 1).padStart(2, '0')}</span>
+              <span class="engagements__client">{e.client}</span>
+              <span class="engagements__area">{e.area}</span>
+              <Icon name="arrow-up-right" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href="/work" class="btn btn--ghost reveal">Explore Our Work <Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <!-- PRODUCT -->
+  <section class="section product">
+    <div class="container product__grid">
+      <div class="reveal">
+        <span class="eyebrow">Our Products</span>
+        <h2>Innovation Beyond Client Projects.</h2>
+        <p class="product__lead">
+          We don't just build technology for businesses. We develop our own products, explore emerging technologies
+          and bring innovative digital solutions to market.
+        </p>
+
+        <div class="product__card">
+          <div class="product__tagrow">
+            <span class="tag">AI SaaS</span><span class="tag">Conversational Commerce</span><span class="tag">Chatbot</span>
+          </div>
+          <h3>AllStreak — AI-Powered Conversational Commerce</h3>
+          <p>
+            An intelligent digital storefront that enables businesses to manage product discovery, customer
+            conversations and online orders through an interactive chatbot experience.
+          </p>
+          <a href="/products" class="link-arrow">Explore AllStreak <Icon name="arrow" /></a>
+        </div>
+      </div>
+
+      <div class="reveal" data-delay="2">
+        <ChatMock />
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section section--mist">
+    <div class="container">
+      <div class="heading heading--center reveal">
+        <span class="eyebrow">Why V Global Tech Solutions?</span>
+        <h2>A Partner Built for Outcomes.</h2>
+      </div>
+      <div class="grid grid--3">
+        {whyUs.map((w, i) => (
+          <div class="card why reveal" data-delay={String(i % 3)}>
+            <div class="icon-tile"><Icon name={w.icon} /></div>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section">
+    <div class="container">
+      <div class="heading heading--row">
+        <div class="reveal">
+          <span class="eyebrow">How We Work</span>
+          <h2>From Vision to Reality.</h2>
+          <p>A structured engineering approach that takes your business from an initial idea to a scalable digital solution.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        {process.map((p, i) => (
+          <li class="reveal" data-delay={String(i % 3)}>
+            <span class="steps__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero { padding: calc(var(--header-h) + 80px) 0 160px; }
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: center;
+    gap: 48px;
+  }
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    background: rgba(255, 255, 255, .04);
+    font-size: .84rem;
+    color: var(--muted-on-dark);
+    margin-bottom: 28px;
+  }
+  .hero__pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 0 rgba(45, 212, 191, .7);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    70% { box-shadow: 0 0 0 10px rgba(45, 212, 191, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+  }
+  .hero h1 { margin-bottom: 24px; font-size: clamp(2.3rem, 4.3vw, 3.7rem); }
+  .hero__lead { font-size: 1.2rem; color: #dfe3f0; max-width: 620px; }
+  .hero__sub { color: var(--muted-on-dark); max-width: 620px; }
+  .hero__actions { display: flex; gap: 14px; flex-wrap: wrap; margin: 36px 0 32px; }
+  .hero__motto {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: .95rem;
+    color: #fff;
+    margin: 0;
+    padding-left: 16px;
+    border-left: 2px solid var(--violet);
+  }
+  .hero__motto span { color: var(--teal); }
+
+  .hero__visual { display: flex; justify-content: center; }
+
+  /* ---------- Impact ---------- */
+  .impact { margin-top: -96px; position: relative; z-index: 2; }
+  .impact__panel {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--line);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .impact__intro p { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; line-height: 1.35; margin: 0; }
+  .impact__grid { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; }
+  .impact__item { padding: 4px 20px; border-left: 1px solid var(--line); }
+  .impact__item dd { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .impact__num {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    background: var(--grad);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .impact__label { font-size: .86rem; color: var(--muted); line-height: 1.35; }
+
+  /* ---------- Who ---------- */
+  .who__grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 72px; align-items: center; }
+  .who__lead { font-size: 1.15rem; color: var(--text); }
+  .who p { color: var(--muted); }
+  .who__cards { display: grid; gap: 16px; }
+  .who__card {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 26px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #fff, var(--mist));
+  }
+  .who__card .icon-tile { margin: 0; flex: none; }
+  .who__card h3 { margin-bottom: 6px; }
+  .who__card p { margin: 0; font-size: .95rem; }
+
+  /* ---------- Capabilities ---------- */
+  .caps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .cap { display: flex; flex-direction: column; }
+  .cap p { color: var(--muted); font-size: .96rem; flex: 1; }
+  .cap__more { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .9rem; color: var(--violet-strong); }
+  .cap__more :global(svg) { width: 16px; height: 16px; }
+  .cap--wide {
+    grid-column: span 2;
+    background: var(--ink-900);
+    color: #fff;
+    border-color: transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  .cap--wide::after {
+    content: '';
+    position: absolute; width: 360px; height: 360px; right: -120px; bottom: -180px;
+    background: var(--violet); filter: blur(100px); opacity: .5; border-radius: 50%;
+  }
+  .cap--wide h3 { font-size: 1.6rem; max-width: 420px; }
+  .cap--wide p { color: var(--muted-on-dark); max-width: 460px; font-size: 1.05rem; }
+  .cap--wide .icon-tile { background: rgba(255, 255, 255, .08); color: var(--teal); }
+  .cap--wide .cap__more { color: var(--teal); }
+
+  /* ---------- Clients ---------- */
+  .clients { overflow: hidden; }
+  .marquee {
+    border-block: 1px solid rgba(255, 255, 255, .08);
+    padding: 26px 0;
+    margin-bottom: 56px;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee__track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+  .marquee__item {
+    display: inline-flex; align-items: center; gap: 48px;
+    padding-right: 48px;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 600;
+    color: rgba(255, 255, 255, .85);
+    white-space: nowrap;
+  }
+  .marquee__item i { width: 10px; height: 10px; border-radius: 3px; background: var(--grad); transform: rotate(45deg); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .engagements { list-style: none; padding: 0; margin: 0 0 40px; border-top: 1px solid rgba(255, 255, 255, .08); }
+  .engagements li { border-bottom: 1px solid rgba(255, 255, 255, .08); }
+  .engagements a {
+    display: grid;
+    grid-template-columns: 60px 1fr 1.3fr 28px;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 8px;
+    transition: background .25s ease, padding .25s ease;
+  }
+  .engagements a:hover { background: rgba(255, 255, 255, .03); padding-inline: 20px; }
+  .engagements__idx { font-family: var(--font-display); color: var(--teal); font-size: .9rem; }
+  .engagements__client { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: #fff; }
+  .engagements__area { color: var(--muted-on-dark); }
+  .engagements a :global(svg) { width: 22px; height: 22px; color: var(--muted-on-dark); transition: color .2s, transform .2s; }
+  .engagements a:hover :global(svg) { color: var(--teal); transform: translate(2px, -2px); }
+
+  /* ---------- Product ---------- */
+  .product__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .product__lead { color: var(--muted); font-size: 1.1rem; }
+  .product__card {
+    margin-top: 32px;
+    padding: 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--mist);
+  }
+  .product__tagrow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .product__tagrow .tag { background: #fff; }
+  .product__card p { color: var(--muted); }
+
+  /* ---------- Why ---------- */
+  .why p { color: var(--muted); margin: 0; }
+
+  /* ---------- Steps ---------- */
+  .steps {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .steps li {
+    padding: 36px 32px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: background .25s ease;
+  }
+  .steps li:hover { background: var(--mist); }
+  .steps__num {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.4rem;
+    line-height: 1;
+    margin-bottom: 20px;
+    background: var(--grad);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .steps p { color: var(--muted); margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1100px) {
+    .impact__panel { grid-template-columns: 1fr; gap: 24px; }
+    .impact__grid { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
+  }
+  @media (max-width: 980px) {
+    .hero__inner, .who__grid, .product__grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+    .hero__visual { max-width: 440px; margin-inline: auto; width: 100%; }
+    .caps { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .engagements a { grid-template-columns: 44px 1fr 28px; }
+    .engagements__area { grid-column: 2; grid-row: 2; font-size: .92rem; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-bottom: 140px; }
+    .hero__badge { font-size: .76rem; }
+    .hero__actions .btn { flex: 1 1 100%; justify-content: center; }
+    .impact__panel { padding: 28px 20px; }
+    .impact__grid { grid-template-columns: repeat(2, 1fr); }
+    .impact__item { padding: 4px 14px; }
+    .caps, .steps { grid-template-columns: 1fr; }
+    .cap--wide { grid-column: auto; }
+  }
+</style>

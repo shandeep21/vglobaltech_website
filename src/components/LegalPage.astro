@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+
+interface Props { title: string; updated: string }
+const { title, updated } = Astro.props;
+---
+<Base title={title}>
+  <PageHero eyebrow="Legal" title={title} lead={`Last updated: ${updated}`} />
+  <section class="section">
+    <div class="container legal">
+      <slot />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { max-width: 780px; }
+  .legal :global(h2) { font-size: 1.4rem; margin-top: 2em; }
+  .legal :global(p), .legal :global(li) { color: var(--muted); }
+  .legal :global(a) { color: var(--violet-strong); text-decoration: underline; }
+  .legal :global(.legal__note) {
+    padding: 16px 20px; border-radius: 12px;
+    background: #fff8e6; border: 1px solid #f5d98b; color: #7a5b00;
+  }
+</style>

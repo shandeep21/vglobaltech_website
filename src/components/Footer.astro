@@ -1,0 +1,105 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, footerLinks, legalLinks } from '../data/site';
+import { services } from '../data/services';
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo />
+        <p class="site-footer__pillars">{site.footerPillars}</p>
+        <p class="site-footer__tagline">{site.footerTagline}</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h4>Company</h4>
+        <ul>
+          {footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h4>Services</h4>
+        <ul>
+          {services.slice(0, 6).map((s) => <li><a href={`/services#${s.slug}`}>{s.title}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h4>Get in touch</h4>
+        <ul class="site-footer__contact">
+          <li><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><Icon name="globe" /><span>Serving businesses across Ireland, India and the UAE.</span></li>
+        </ul>
+        <a href="/contact" class="link-arrow">Start a Conversation <Icon name="arrow" /></a>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <ul>
+        {legalLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink-950);
+    color: var(--muted-on-dark);
+    padding: 80px 0 32px;
+    border-top: 1px solid rgba(255, 255, 255, .06);
+  }
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1.3fr 1.2fr;
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+  .site-footer__pillars { margin: 24px 0 12px; font-size: .9rem; }
+  .site-footer__tagline {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: #fff;
+    font-size: 1.05rem;
+    max-width: 300px;
+  }
+  .site-footer h4 {
+    color: #fff;
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: .94rem; }
+  .site-footer a { transition: color .2s ease; }
+  .site-footer ul a:hover { color: #fff; }
+  .site-footer__contact { margin-bottom: 20px !important; }
+  .site-footer__contact li { display: flex; gap: 10px; align-items: flex-start; }
+  .site-footer__contact :global(svg) { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--teal); }
+
+  .site-footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 28px;
+    font-size: .88rem;
+  }
+  .site-footer__bottom p { margin: 0; }
+  .site-footer__bottom ul { display: flex; gap: 24px; }
+
+  @media (max-width: 980px) {
+    .site-footer__top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .site-footer__top { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>

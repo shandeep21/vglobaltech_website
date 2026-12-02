@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+}
+const { eyebrow, title, lead } = Astro.props;
+---
+<section class="page-hero backdrop on-dark">
+  <div class="glow glow--violet" style="width:520px;height:520px;top:-260px;left:-120px"></div>
+  <div class="glow glow--teal" style="width:420px;height:420px;top:-120px;right:-160px;opacity:.3"></div>
+  <div class="container page-hero__inner">
+    <span class="eyebrow reveal">{eyebrow}</span>
+    <h1 class="reveal" data-delay="1" set:html={title} />
+    {lead && <p class="page-hero__lead reveal" data-delay="2">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero { padding: calc(var(--header-h) + 96px) 0 96px; }
+  .page-hero__inner { max-width: 880px; }
+  .page-hero h1 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); }
+  .page-hero__lead { font-size: 1.18rem; color: var(--muted-on-dark); max-width: 720px; margin: 0; }
+</style>
