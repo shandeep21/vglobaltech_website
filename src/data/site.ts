@@ -9,7 +9,7 @@ export const site = {
   regions: ['Ireland', 'India', 'UAE'],
 
   // TODO: replace with the real contact details before launch.
-  email: 'hello@vglobaltech.com',
+  email: 'hello@vglobaltech.org',
   // Optional: a form backend URL (e.g. a Formspree endpoint). When empty, the
   // contact form falls back to opening the visitor's email client.
   formEndpoint: '',
