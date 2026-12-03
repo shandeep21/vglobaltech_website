@@ -31,7 +31,7 @@ import { cases } from '../data/work';
             <h2>{c.name}</h2>
             <dl class="case__meta">
               <div><dt>Industry</dt><dd>{c.industry}</dd></div>
-              <div><dt>{c.slug === 'retail-pos' ? 'Markets' : 'Location'}</dt><dd>{c.location}</dd></div>
+              <div><dt>{c.locationLabel ?? 'Location'}</dt><dd>{c.location}</dd></div>
             </dl>
             {c.metric && (
               <div class="case__metric">

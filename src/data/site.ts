@@ -23,14 +23,12 @@ export const nav = [
   { label: 'Services', href: '/services' },
   { label: 'Industries', href: '/industries' },
   { label: 'Our Work', href: '/work' },
-  { label: 'Products', href: '/products' },
   { label: 'About Us', href: '/about' },
 ];
 
 export const footerLinks = [
   { label: 'Services', href: '/services' },
   { label: 'Our Work', href: '/work' },
-  { label: 'Products', href: '/products' },
   { label: 'About Us', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];

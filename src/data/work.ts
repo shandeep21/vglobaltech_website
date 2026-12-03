@@ -9,13 +9,14 @@ export interface CaseStudy {
   name: string;
   industry: string;
   location: string;
+  locationLabel?: string; // defaults to 'Location'
   icon: string;
   headline: string;
   summary: string[];
   highlights: CaseGroup[];
   featuredCustomer?: string;
   deployments?: string[];
-  impactLabel: 'Business Impact' | 'Business Value';
+  impactLabel: string;
   impact: string;
   metric?: { value: string; label: string };
   link?: { label: string; href: string };
@@ -129,18 +130,52 @@ export const cases: CaseStudy[] = [
     link: { label: 'Visit Bot Bureau', href: 'https://www.botbureau.ie/' },
   },
   {
+    slug: 'allstreak',
+    client: 'AllStreak',
+    name: 'AI-Powered Conversational Commerce',
+    industry: 'AI SaaS · Conversational Commerce · Chatbot',
+    location: 'In-house product',
+    locationLabel: 'Type',
+    icon: 'chat',
+    headline: 'Your Catalogue That Talks.',
+    summary: [
+      'AllStreak helps businesses turn conversations into sales through an intelligent, interactive digital storefront.',
+      'A conversational commerce platform that combines product discovery, automated customer responses and order management in one simple experience.',
+    ],
+    highlights: [
+      { title: 'AI-Powered Customer Conversations', items: [
+        'AI-assisted conversational customer support.', 'Intelligent responses using seller-approved saved answers.',
+        'Automated answers to frequently asked customer questions.', 'Seller-controlled knowledge and responses.',
+        'Unanswered or uncertain questions routed back to sellers.',
+      ] },
+      { title: 'Interactive Digital Catalogue', items: [
+        'Product catalogues within chat.', 'Product descriptions, images and videos.',
+        'Live product pricing and stock visibility.', 'Easy product discovery and browsing.',
+        'Shareable digital storefront links.',
+      ] },
+      { title: 'Shopping & Order Management', items: [
+        'Shopping cart and streamlined checkout.', 'Delivery details and delivery slot selection.',
+        'UPI payments and cash-on-delivery support.', 'Real-time order status and tracking.',
+        'Customer and sales management.', 'Order notifications and seller dashboard.',
+      ] },
+    ],
+    impactLabel: 'What Makes It Different',
+    impact: 'Sellers answer a question once and reuse that answer for future customers. New or uncertain questions can be routed back to the seller rather than allowing the AI to invent answers.',
+    link: { label: 'Explore AllStreak', href: 'https://allstreak.com/' },
+  },
+  {
     slug: 'retail-pos',
     client: 'Retail Businesses',
     name: 'POS & Business Management Deployments',
     industry: 'Retail & E-commerce',
     location: 'India & UAE',
+    locationLabel: 'Markets',
     icon: 'receipt',
     headline: 'Powering Everyday Retail Operations.',
     summary: [
       'Our retail technology solution supports businesses with integrated point-of-sale, billing, inventory and accounting capabilities.',
       'Designed for retail businesses operating across different markets, the platform combines daily operational efficiency with regional tax compliance.',
     ],
-    featuredCustomer: 'Kannan Departmental Store – Tamil Nadu, India',
     highlights: [{ items: [
       'Integrated retail POS and billing.', 'Product and inventory management.', 'Barcode-based billing workflows.',
       'Sales and invoice management.', 'Customer and supplier management.', 'Accounting and financial operations.',
