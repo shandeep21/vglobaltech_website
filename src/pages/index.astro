@@ -2,11 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import ChatMock from '../components/ChatMock.astro';
 import HeroGlobe from '../components/HeroGlobe.astro';
 import { stats, whyUs, process } from '../data/site';
 import { services } from '../data/services';
-import { engagements } from '../data/work';
+import { engagements, clientLogos } from '../data/work';
 
 const capabilities = services.filter((s) => s.featured);
 ---
@@ -23,7 +22,7 @@ const capabilities = services.filter((s) => s.featured);
           AI · Digital Engineering · Enterprise Technology
         </span>
         <h1 class="reveal" data-delay="1">
-          Engineering What's Next. <span class="grad-text">Transforming How Business Works.</span>
+          Transforming Business. <span class="grad-text">One Intelligent Solution at a Time.</span>
         </h1>
         <p class="hero__lead reveal" data-delay="2">
           We build intelligent digital products, enterprise-grade software and AI-powered solutions that help
@@ -150,8 +149,12 @@ const capabilities = services.filter((s) => s.featured);
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        {[...engagements, ...engagements, ...engagements, ...engagements].map((e) => (
-          <span class="marquee__item">{e.client}<i></i></span>
+        {[...clientLogos, ...clientLogos].map((c) => (
+          <span class="marquee__tile">
+            {c.logo
+              ? <img src={c.logo} alt="" loading="lazy" />
+              : <span class="marquee__name">{c.name}</span>}
+          </span>
         ))}
       </div>
     </div>
@@ -170,36 +173,6 @@ const capabilities = services.filter((s) => s.featured);
         ))}
       </ul>
       <a href="/work" class="btn btn--ghost reveal">Explore Our Work <Icon name="arrow" /></a>
-    </div>
-  </section>
-
-  <!-- PRODUCT -->
-  <section class="section product">
-    <div class="container product__grid">
-      <div class="reveal">
-        <span class="eyebrow">Our Products</span>
-        <h2>Innovation Beyond Client Projects.</h2>
-        <p class="product__lead">
-          We don't just build technology for businesses. We develop our own products, explore emerging technologies
-          and bring innovative digital solutions to market.
-        </p>
-
-        <div class="product__card">
-          <div class="product__tagrow">
-            <span class="tag">AI SaaS</span><span class="tag">Conversational Commerce</span><span class="tag">Chatbot</span>
-          </div>
-          <h3>AllStreak — AI-Powered Conversational Commerce</h3>
-          <p>
-            An intelligent digital storefront that enables businesses to manage product discovery, customer
-            conversations and online orders through an interactive chatbot experience.
-          </p>
-          <a href="/work#allstreak" class="link-arrow">Explore AllStreak <Icon name="arrow" /></a>
-        </div>
-      </div>
-
-      <div class="reveal" data-delay="2">
-        <ChatMock />
-      </div>
     </div>
   </section>
 
@@ -309,7 +282,7 @@ const capabilities = services.filter((s) => s.featured);
     align-items: center;
   }
   .impact__intro p { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; line-height: 1.35; margin: 0; }
-  .impact__grid { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; }
+  .impact__grid { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; }
   .impact__item { padding: 4px 20px; border-left: 1px solid var(--line); }
   .impact__item dd { margin: 0; display: flex; flex-direction: column; gap: 6px; }
   .impact__num {
@@ -367,22 +340,33 @@ const capabilities = services.filter((s) => s.featured);
   .clients { overflow: hidden; }
   .marquee {
     border-block: 1px solid rgba(255, 255, 255, .08);
-    padding: 26px 0;
+    padding: 32px 0;
     margin-bottom: 56px;
     mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   }
-  .marquee__track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-  .marquee__item {
-    display: inline-flex; align-items: center; gap: 48px;
-    padding-right: 48px;
+  .marquee__track { display: flex; gap: 24px; width: max-content; padding-right: 24px; animation: marquee 60s linear infinite; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  .marquee__tile {
+    flex: none;
+    min-width: 240px; height: 104px;
+    display: grid; place-items: center;
+    padding: 18px 28px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 30px -16px rgba(0, 0, 0, .6);
+  }
+  .marquee__tile img { max-width: 100%; max-height: 60px; width: auto; height: auto; object-fit: contain; }
+  .marquee__name {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    font-weight: 600;
-    color: rgba(255, 255, 255, .85);
+    font-size: 1.45rem; font-weight: 700; letter-spacing: -0.01em;
+    color: var(--ink-900);
     white-space: nowrap;
   }
-  .marquee__item i { width: 10px; height: 10px; border-radius: 3px; background: var(--grad); transform: rotate(45deg); }
   @keyframes marquee { to { transform: translateX(-50%); } }
+  /* Keep the logo strip moving even with "Reduce motion" on, just slower. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: marquee 70s linear infinite !important; }
+  }
 
   .engagements { list-style: none; padding: 0; margin: 0 0 40px; border-top: 1px solid rgba(255, 255, 255, .08); }
   .engagements li { border-bottom: 1px solid rgba(255, 255, 255, .08); }
@@ -400,20 +384,6 @@ const capabilities = services.filter((s) => s.featured);
   .engagements__area { color: var(--muted-on-dark); }
   .engagements a :global(svg) { width: 22px; height: 22px; color: var(--muted-on-dark); transition: color .2s, transform .2s; }
   .engagements a:hover :global(svg) { color: var(--teal); transform: translate(2px, -2px); }
-
-  /* ---------- Product ---------- */
-  .product__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-  .product__lead { color: var(--muted); font-size: 1.1rem; }
-  .product__card {
-    margin-top: 32px;
-    padding: 28px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--mist);
-  }
-  .product__tagrow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .product__tagrow .tag { background: #fff; }
-  .product__card p { color: var(--muted); }
 
   /* ---------- Why ---------- */
   .why p { color: var(--muted); margin: 0; }
@@ -450,7 +420,7 @@ const capabilities = services.filter((s) => s.featured);
     .impact__grid { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
   }
   @media (max-width: 980px) {
-    .hero__inner, .who__grid, .product__grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+    .hero__inner, .who__grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
     .hero__visual { max-width: 440px; margin-inline: auto; width: 100%; }
     .caps { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: repeat(2, 1fr); }

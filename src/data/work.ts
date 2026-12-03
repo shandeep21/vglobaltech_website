@@ -16,6 +16,8 @@ export interface CaseStudy {
   highlights: CaseGroup[];
   featuredCustomer?: string;
   deployments?: string[];
+  // Per-market client logos shown in the side panel (replaces the plain location text).
+  marketClients?: { market: string; clients: { name: string; logo?: string }[]; more?: number }[];
   impactLabel: string;
   impact: string;
   metric?: { value: string; label: string };
@@ -182,6 +184,17 @@ export const cases: CaseStudy[] = [
       'GST-compliant invoicing.', 'Business reporting and analytics.', 'Cloud and mobile access.',
     ] }],
     deployments: ['Tamil Nadu, India', 'Odisha, India', 'United Arab Emirates'],
+    marketClients: [
+      { market: 'India', more: 6, clients: [
+        { name: 'Alshaya' },
+        { name: 'Nesto Hypermarket' },
+      ] },
+      { market: 'UAE', more: 3, clients: [
+        { name: 'Majid Al Futtaim', logo: '/clients/majid-al-futtaim.png' },
+        { name: 'Choithrams', logo: '/clients/choithrams.png' },
+        { name: 'Union Coop', logo: '/clients/union-coop.svg' },
+      ] },
+    ],
     impactLabel: 'Business Value',
     impact: 'Simplifying retail operations through a unified billing and business management platform designed for regional business requirements.',
   },
@@ -194,4 +207,18 @@ export const engagements = [
   { client: 'HSE Ireland', area: 'Healthcare Data Intelligence', slug: 'hse' },
   { client: 'Bot Bureau', area: 'AI-Powered Voice Automation', slug: 'bot-bureau' },
   { client: 'Retail Businesses', area: 'POS & Business Management Solutions', slug: 'retail-pos' },
+];
+
+// Scrolling client-logo strip on the homepage. Logo files live in public/clients/.
+// Clients without a `logo` show their name as text until a logo file is added.
+export const clientLogos: { name: string; logo?: string }[] = [
+  { name: 'Walmart', logo: '/clients/walmart.svg' },
+  { name: 'Duneolas' },
+  { name: 'HSE Ireland', logo: '/clients/hse-ireland.svg' },
+  { name: 'Bot Bureau', logo: '/clients/bot-bureau.svg' },
+  { name: 'Majid Al Futtaim', logo: '/clients/majid-al-futtaim.png' },
+  { name: 'Alshaya' },
+  { name: 'Nesto Hypermarket' },
+  { name: 'Choithrams', logo: '/clients/choithrams.png' },
+  { name: 'Union Coop', logo: '/clients/union-coop.svg' },
 ];

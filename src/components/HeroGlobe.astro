@@ -1,6 +1,6 @@
 ---
 // Decorative globe "dial" for the homepage hero: a gridded sphere with a rotating
-// tick ring and signal arcs linking our three regions (Ireland, UAE, India).
+// tick ring and signal arcs linking our regions (USA, Ireland, UAE, India).
 
 const C = 260; // centre of the 520x520 viewBox
 
@@ -20,6 +20,7 @@ const ticks = Array.from({ length: 72 }, (_, i) => {
 });
 
 const pins = [
+  { x: 112, y: 214, label: 'USA', lx: 86, ly: 244 },
   { x: 168, y: 168, label: 'Ireland', lx: 112, ly: 150 },
   { x: 300, y: 238, label: 'UAE', lx: 252, ly: 224 },
   { x: 360, y: 270, label: 'India', lx: 374, ly: 292 },
@@ -75,6 +76,7 @@ const pins = [
     <path d="M260 80a180 180 0 0 1 0 360" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="40" />
 
     <!-- signal arcs -->
+    <path class="globe__sig globe__sig--0" d="M112 214 Q128 170 168 168" fill="none" stroke="url(#globe-arc)" stroke-width="2.5" stroke-linecap="round" />
     <path class="globe__sig" d="M168 168 Q250 150 300 238" fill="none" stroke="url(#globe-arc)" stroke-width="2.5" stroke-linecap="round" />
     <path class="globe__sig globe__sig--2" d="M300 238 Q340 250 360 270" fill="none" stroke="url(#globe-arc)" stroke-width="2.5" stroke-linecap="round" />
     <path class="globe__sig globe__sig--3" d="M168 168 Q250 110 360 270" fill="none" stroke="#2dd4bf" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round" />
@@ -95,7 +97,7 @@ const pins = [
     <circle cx={C} cy={C} r="3" fill="#7c6cff" />
   </svg>
 
-  <div class="globe__read globe__read--1"><b>3 countries</b>Ireland · India · UAE</div>
+  <div class="globe__read globe__read--1"><b>4 countries</b>Ireland · India · UAE · USA</div>
   <div class="globe__read globe__read--2"><b>3 in-house</b>AI models</div>
 </div>
 
@@ -112,6 +114,7 @@ const pins = [
   @keyframes globe-turn { 50% { transform: scaleX(.35); } }
 
   .globe__sig { stroke-dasharray: 320; stroke-dashoffset: 0; animation: globe-draw 4.5s ease-in-out infinite; }
+  .globe__sig--0 { animation-delay: -.9s; }
   .globe__sig--2 { animation-delay: .9s; }
   .globe__sig--3 { animation-delay: 1.8s; }
   @keyframes globe-draw {

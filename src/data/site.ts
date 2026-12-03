@@ -6,7 +6,7 @@ export const site = {
   footerPillars: 'AI | Digital Engineering | Enterprise Technology | Cloud Transformation',
   description:
     'V Global Tech Solutions builds intelligent digital products, enterprise-grade software and AI-powered solutions that help businesses innovate, automate and scale.',
-  regions: ['Ireland', 'India', 'UAE'],
+  regions: ['Ireland', 'India', 'UAE', 'USA'],
 
   // TODO: replace with the real contact details before launch.
   email: 'hello@vglobaltech.org',
@@ -40,11 +40,10 @@ export const legalLinks = [
 
 export const stats = [
   { value: 2024, suffix: '', label: 'Founded', plain: true },
-  { value: 20, suffix: '+', label: 'Happy Clients' },
-  { value: 4, suffix: '+', label: 'Successful Projects Delivered' },
+  { value: 120, suffix: '+', label: 'Happy Clients' },
+  { value: 4, suffix: '', label: 'Countries — Ireland, India, UAE & USA' },
   { value: 3, suffix: '', label: 'In-house AI Models' },
-  { value: 3, suffix: '', label: 'Countries — Ireland, India & UAE' },
-  { value: 2, suffix: '', label: 'Live Products & Solutions' },
+  { value: 2, suffix: '', label: 'Fortune 500 Clients' },
 ];
 
 export const whyUs = [
@@ -53,7 +52,7 @@ export const whyUs = [
   { icon: 'route', title: 'End-to-End Delivery', text: 'From product strategy and architecture to deployment and support.' },
   { icon: 'building', title: 'Enterprise Experience', text: 'Experience delivering complex technology initiatives.' },
   { icon: 'target', title: 'Business-Centric Approach', text: 'Technology aligned with business outcomes.' },
-  { icon: 'globe', title: 'Global Perspective', text: 'Serving clients across Ireland, India and the UAE.' },
+  { icon: 'globe', title: 'Global Perspective', text: 'Serving clients across Ireland, India, the UAE and the USA.' },
 ];
 
 export const process = [
